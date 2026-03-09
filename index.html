@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#2c1810,#5c3a2e);
+overflow:hidden;
+font-family:'Cormorant Garamond',serif;
+}
+
+.envelope{
+width:220px;
+height:150px;
+background:#e6c9a8;
+position:relative;
+cursor:pointer;
+box-shadow:0 15px 40px rgba(0,0,0,0.6);
+}
+
+.envelope:before{
+content:'';
+position:absolute;
+top:0;
+left:0;
+border-left:110px solid transparent;
+border-right:110px solid transparent;
+border-bottom:75px solid #d9b38c;
+transform-origin:top;
+transition:1s;
+}
+
+.open:before{
+transform:rotateX(180deg);
+}
+
+.envelope-text{
+position:absolute;
+width:100%;
+text-align:center;
+top:60px;
+font-family:'Great Vibes';
+font-size:24px;
+}
+
+.letter{
+position:absolute;
+background:#f5e6c8;
+width:80%;
+max-width:900px;
+height:85vh;
+padding:40px;
+box-shadow:0 20px 60px rgba(0,0,0,0.6);
+border-radius:10px;
+display:none;
+overflow-y:auto;
+}
+
+.title{
+font-family:'Great Vibes';
+font-size:42px;
+text-align:center;
+margin-bottom:20px;
+color:#7a1e1e;
+}
+
+.text{
+font-size:20px;
+line-height:1.8;
+white-space:pre-line;
+}
+
+.signature{
+margin-top:40px;
+text-align:right;
+font-family:'Great Vibes';
+font-size:30px;
+color:#7a1e1e;
+display:none;
+}
+
+.heart{
+position:absolute;
+color:red;
+animation:float 6s linear infinite;
+font-size:20px;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-800px);opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="envelope" onclick="openLetter()" id="envelope">
+<div class="envelope-text">Open Me 💌</div>
+</div>
+
+<div class="letter" id="letter">
+
+<div class="title">
+Happy Birthday To The Most Beautiful Soul In My Life ❣️🫶
+</div>
+
+<div class="text" id="message"></div>
+
+<div class="signature" id="signature">
+Forever Yours ❤️
+</div>
+
+</div>
+
+<script>
+
+const text = `Happy Birthday To The Most Beautiful Soul In My Life❣️🫶
+Ela modalu pettali....🤔....Em anukoku...Edo nak vachinattu chptunna....😅...Eroju chala special day enduko telsa😁, eroju oka devata, kadhu kadhu na devata😇 puttina roju...Thana gurinchi special enti ani antava....Chala special thanu🎀.....Assal enta chpina takkuve🤏tana gurinchi.....Thana gurinchi chpali ante oka pedha book 📖 ey raseyachu telsaa......Nen ippudu chpedhi konchem🤏ey.....
+Thana na life loki vachina skanam nunchi my world became more happier, more beautiful☺️......The reason behind so many of my smiles, my happiness is her😘....Assal mem enta adrusta vantulu kakapothe thanu na life loki vastadi🤗...Thanatho gadipina each and every moment special anipistundi🥰....Assalu thana chupinche care kani love kani affection kani...ela untado telsaa🤌...assal ilanti ammayilu Inka bhoomi midha unnara annattu ga untadi😚....Nak emaina chinnadi aithe chalu tattukoledhu.....Hospital ki vellu ..chupinchuko...chusukovali kadha antuu untadi👀.....Thanu natho gadipe kshanalu chala memorable ga untayi telsaa🥳.....I have seen the most happiest version of me when I am with her☺️❣️......Inka most happiest version(na kanna ekkuva) Tanalo chusa👀....Intakanna em kavali😄.......Inka alage undipothe baguntundi anipistadi🫠......Rojanta enta worst🙃 ga gadichina sare thanu okka call cheste chalu adento magic la motam anni marchipotha and my mood turns from tension to happiness😚...Adi tanalo unna magic✨....Inka assal vishayam enti ante tanaki first assal love ante interest ledhu....Love ante interest Leni ammayi ippudu na kanna ekkuva love chestundi😚❣️🎀.....Mem enta punyam chesukunte thanu na life loki vastundi(My Biggest Gift Ever)🫶.....Aa ammayi evaro kadhu Mire🤭...
+Miru eppudu ilage navvuthu, santhoshamga, bright ga undali ani memu manaspurthiga korukuntunna😊. Mee life lo unna anni dreams true avvali, mee life success tho, love tho, happiness tho fill avvali.🙌.... Mana life loki ento mandi vastaru… kani konta mandi matrame mana life ni marchestaru.... Nuvvu alanti person❣️....
+Finally…
+Once again Happy Birthday Papa🎂❤️
+Mee smile eppudu ilaage undali…
+Mee life eppudu happiness tho nindipovali🙌...aa life lo nen undali😁adi chalu...🫴
+And remember one thing always…
+You are one of the most beautiful things that ever happened in my life.💖
+Chadivesava....Munde Chapa ga ela unna em anukokudadu..🫣.....One last Thing...
+Thank You for coming Into My Life🤗..... Appudappudu kopam lo edokati antam...mamalni kshaminchandi🤌....Love You Amma❣️🫶`;
+
+let i = 0;
+
+function typeWriter(){
+if(i < text.length){
+document.getElementById("message").innerHTML += text.charAt(i);
+i++;
+setTimeout(typeWriter,20);
+}else{
+document.getElementById("signature").style.display="block";
+}
+}
+
+function openLetter(){
+
+document.getElementById("envelope").classList.add("open");
+
+setTimeout(()=>{
+document.getElementById("envelope").style.display="none";
+document.getElementById("letter").style.display="block";
+
+const music = document.getElementById("music");
+music.volume = 0.2;
+music.play();
+
+typeWriter();
+
+confetti({
+particleCount:200,
+spread:120
+});
+
+createHearts();
+
+},1000)
+
+}
+
+function createHearts(){
+
+setInterval(()=>{
+
+const heart=document.createElement("div");
+heart.classList.add("heart");
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+10)+"px";
+
+heart.innerHTML="❤️";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000)
+
+},400)
+
+}
+
+</script>
+
+</body>
+</html>
+
